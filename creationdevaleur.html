@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cours création de valeur</title>
+<meta name="claude:search" content="Cours-jeu interactif d'économie-gestion pour une première bac pro : mission de stage dans une unité de stérilisation fictive, guidée par une mascotte autoclave. L'élève trie des charges, calcule coûts, chiffre d'affaires, résultat et valeur ajoutée, construit un commentaire et partage la valeur ajoutée, gagne des points, des étoiles et des badges, avec confettis, illustrations dessinées et synthèse finale à copier. Couleurs vives et douces, style jeu éducatif, escape game pédagogique.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3fbfd,#0d1b2a);--ink:light-dark(#1b2a41,#eaf4fb);--mu:light-dark(#56657d,#a9bacd);--card:light-dark(#fff,#14273b);--line:light-dark(#d4e6ee,#2a425a);--tq:#14b8a6;--tqd:light-dark(#0b7d72,#5eead4);--sun:#ffc93c;--pink:#ff7aa2;--lil:#8b7cf6;--sky:#4cc9f0;--ok:light-dark(#0c8a66,#4ade9c);--ko:light-dark(#c4486a,#ff9db3);--okb:light-dark(#dcf7ec,#133a2e);--kob:light-dark(#ffe6ee,#3d2230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;margin-top:1.4em}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.in{max-width:1180px;margin-inline:auto}
+p,li{max-width:70ch}a{color:inherit}b,strong{font-weight:800}.scroll{overflow-x:auto}html{scroll-padding-top:80px;scroll-behavior:smooth}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--lil);outline-offset:3px}
+.btn{min-height:48px;padding:8px 22px;border-radius:16px;border:0;background:var(--tq);color:#06302c;font:600 18px Fredoka,sans-serif;box-shadow:0 5px 0 #0b7d72;transition:transform .1s,box-shadow .1s}.btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #0b7d72}
+.ex{color:var(--mu);font-size:15px}.fb{min-height:1.6em;font-weight:800;margin:12px 0 0}.fb.ok{color:var(--ok)}.fb.ko{color:var(--ko)}
+.float{animation:float 3.2s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes pop{40%{transform:scale(1.25)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="clavo" viewBox="0 0 120 130">
+<circle cx="52" cy="14" r="8" fill="#fff" opacity=".9"/><circle cx="64" cy="9" r="9" fill="#fff" opacity=".9"/><circle cx="74" cy="16" r="7" fill="#fff" opacity=".9"/>
+<rect x="30" y="112" width="20" height="12" rx="6" fill="#1b2a41"/><rect x="70" y="112" width="20" height="12" rx="6" fill="#1b2a41"/>
+<rect x="14" y="24" width="92" height="92" rx="24" fill="#f4fbfd" stroke="#1b2a41" stroke-width="4"/>
+<path d="M18 46h84" stroke="#1b2a41" stroke-width="3"/><circle cx="34" cy="36" r="6" fill="#ffc93c" stroke="#1b2a41" stroke-width="2.5"/><rect x="62" y="32" width="30" height="7" rx="3.5" fill="#14b8a6"/>
+<circle cx="60" cy="80" r="28" fill="#bdeef0" stroke="#1b2a41" stroke-width="4"/>
+<rect x="100" y="72" width="12" height="18" rx="5" fill="#ff7aa2" stroke="#1b2a41" stroke-width="3"/>
+<ellipse cx="50" cy="75" rx="4.5" ry="6.5" fill="#1b2a41"/><ellipse cx="70" cy="75" rx="4.5" ry="6.5" fill="#1b2a41"/><circle cx="51.5" cy="72.5" r="1.8" fill="#fff"/><circle cx="71.5" cy="72.5" r="1.8" fill="#fff"/>
+<circle cx="42" cy="86" r="5" fill="#ff7aa2" opacity=".75"/><circle cx="78" cy="86" r="5" fill="#ff7aa2" opacity=".75"/>
+<path d="M51 88q9 9 18 0" fill="none" stroke="#1b2a41" stroke-width="3.5" stroke-linecap="round"/>
+</symbol>
+<symbol id="clavo-oups" viewBox="0 0 120 130">
+<circle cx="60" cy="12" r="7" fill="#fff" opacity=".9"/>
+<rect x="30" y="112" width="20" height="12" rx="6" fill="#1b2a41"/><rect x="70" y="112" width="20" height="12" rx="6" fill="#1b2a41"/>
+<rect x="14" y="24" width="92" height="92" rx="24" fill="#f4fbfd" stroke="#1b2a41" stroke-width="4"/>
+<path d="M18 46h84" stroke="#1b2a41" stroke-width="3"/><circle cx="34" cy="36" r="6" fill="#ffc93c" stroke="#1b2a41" stroke-width="2.5"/><rect x="62" y="32" width="30" height="7" rx="3.5" fill="#14b8a6"/>
+<circle cx="60" cy="80" r="28" fill="#bdeef0" stroke="#1b2a41" stroke-width="4"/>
+<rect x="100" y="72" width="12" height="18" rx="5" fill="#ff7aa2" stroke="#1b2a41" stroke-width="3"/>
+<path d="M43 66l10 4M77 66l-10 4" stroke="#1b2a41" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="50" cy="76" rx="4" ry="5" fill="#1b2a41"/><ellipse cx="70" cy="76" rx="4" ry="5" fill="#1b2a41"/>
+<ellipse cx="60" cy="91" rx="5" ry="6" fill="#1b2a41"/>
+</symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.8 6.1 6.7.7-5 4.5 1.4 6.6L12 17l-5.9 3.4 1.4-6.6-5-4.5 6.7-.7z"/></symbol>
+</defs></svg>
+
+<style>
+header{position:relative;overflow:hidden;background:light-dark(#2ec4b6,#0f5f63);color:light-dark(#10302c,#fff)}
+header .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:880px){header .in{grid-template-columns:minmax(0,1fr)}}
+.blob{position:absolute;border-radius:50%;background:#fff;opacity:.13;animation:float 6s ease-in-out infinite}
+.hi{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:end;margin-bottom:16px}
+.hi svg{width:96px;height:104px}
+.speech{position:relative;background:#fff;color:#1b2a41;border-radius:20px 20px 20px 4px;padding:10px 14px;font-weight:700;font-size:16px;box-shadow:0 4px 0 rgba(0,0,0,.1)}
+.kick{font-weight:700;opacity:.85;margin:0 0 10px;font-size:15px}
+.figs{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 0}.figs div{background:rgba(255,255,255,.85);color:#1b2a41;border-radius:18px;padding:8px 16px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.figs b{display:block;font:600 clamp(26px,3.2vw,34px)/1.1 Fredoka,sans-serif;font-variant-numeric:tabular-nums}.figs div:nth-child(1) b{color:#0b7d72}.figs div:nth-child(2) b{color:#c4486a}.figs div:nth-child(3) b{color:#6a5ad6}.figs span{font-size:14px;font-weight:700}
+.clients{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.clients span{background:rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+#circuit{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 0 rgba(0,0,0,.08))}
+#circuit text{font:600 14px Fredoka,sans-serif;fill:#10302c}
+.belt{stroke-dasharray:10 8;animation:belt 1.2s linear infinite}@keyframes belt{to{stroke-dashoffset:-18}}
+.box{animation:mv 14s linear infinite}@keyframes mv{from{transform:translateX(-60px)}to{transform:translateX(660px)}}
+.tape{animation:tape 14s linear infinite}@keyframes tape{0%,61%{fill:#fff3c4}66%,100%{fill:#4a3826}}
+.bub{animation:bub 2.4s ease-in infinite}@keyframes bub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-46px);opacity:0}}
+.steam{animation:steam 3s ease-out infinite}@keyframes steam{from{transform:translateY(0) scale(.6);opacity:.9}to{transform:translateY(-50px) scale(1.5);opacity:0}}
+.needle{transform-origin:367px 88px;animation:needle 3s ease-in-out infinite alternate}@keyframes needle{from{transform:rotate(-50deg)}to{transform:rotate(40deg)}}
+.glow{animation:glow 1.4s ease-in-out infinite alternate}@keyframes glow{from{opacity:.3}to{opacity:1}}
+</style>
+<header class="band">
+<span class="blob" style="width:220px;height:220px;left:-60px;top:-50px"></span><span class="blob" style="width:120px;height:120px;right:8%;top:20px;animation-delay:-2s"></span><span class="blob" style="width:70px;height:70px;left:42%;bottom:20px;animation-delay:-4s"></span>
+<div class="in">
+<div>
+<p class="kick">Économie-gestion · 1re bac pro HPS · Module 3<br>LEGER Isabelle · LP Marie Marvingt, Tomblaine</p>
+<h1>Mission Stéri'Val : deviens expert de la création de valeur !</h1>
+<div class="hi"><svg class="float" viewBox="0 0 120 130" aria-hidden="true"><use href="#clavo" width="120" height="130"/></svg>
+<p class="speech">Salut, moi c'est Clavo, l'autoclave de Stéri'Val ! Tu es notre stagiaire en PFMP. Réussis les 6 missions, gagne des étoiles et débloque tous les badges.</p></div>
+<p>Stéri'Val lave, emballe et stérilise les boîtes d'instruments chirurgicaux de trois établissements de santé.</p>
+<div class="clients"><span>Clinique du Parc</span><span>Polyclinique des Rives</span><span>Centre de chirurgie Les Cèdres</span></div>
+<div class="figs">
+<div><b data-count="1000">1 000</b><span>boîtes stérilisées en janvier</span></div>
+<div><b data-count="60" data-suf=" €">60 €</b><span>prix HT d'une boîte</span></div>
+<div><b data-count="6">6</b><span>missions à réussir</span></div>
+</div>
+<p style="font-size:14px;margin:14px 0 0;opacity:.85">Entreprise, établissements et chiffres fictifs, simplifiés pour le cours.</p>
+</div>
+<figure style="margin:0">
+<svg id="circuit" viewBox="0 0 640 300" role="img" aria-label="Circuit de stérilisation animé : les boîtes d'instruments passent par le lavage, le conditionnement, l'autoclave puis le stockage">
+<defs><clipPath id="win"><rect x="58" y="104" width="74" height="62" rx="10"/></clipPath>
+<linearGradient id="water" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9be7f5"/><stop offset="1" stop-color="#4cc9f0"/></linearGradient></defs>
+<rect x="0" y="0" width="640" height="300" rx="28" fill="#fff" opacity=".35"/>
+<rect x="40" y="84" width="110" height="128" rx="18" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<rect x="58" y="104" width="74" height="62" rx="10" fill="url(#water)" stroke="#1b2a41" stroke-width="2.5"/>
+<g clip-path="url(#win)"><circle class="bub" cx="72" cy="166" r="5" fill="#fff"/><circle class="bub" cx="94" cy="170" r="4" fill="#fff" style="animation-delay:-.8s"/><circle class="bub" cx="112" cy="168" r="6" fill="#fff" style="animation-delay:-1.6s"/><circle class="bub" cx="84" cy="172" r="3" fill="#fff" style="animation-delay:-1.2s"/><circle class="bub" cx="122" cy="170" r="4" fill="#fff" style="animation-delay:-.4s"/></g>
+<rect x="58" y="178" width="34" height="9" rx="4.5" fill="#ffc93c"/><circle class="glow" cx="126" cy="183" r="6" fill="#14b8a6"/>
+<rect x="190" y="166" width="118" height="12" rx="6" fill="#fff" stroke="#1b2a41" stroke-width="3"/><rect x="200" y="178" width="9" height="34" rx="3" fill="#1b2a41"/><rect x="289" y="178" width="9" height="34" rx="3" fill="#1b2a41"/>
+<path d="M206 166l18-26h46l18 26z" fill="#4cc9f0" stroke="#1b2a41" stroke-width="2.5" stroke-linejoin="round"/><path d="M224 140l23 13 23-13" fill="none" stroke="#1b2a41" stroke-width="2"/>
+<rect x="268" y="128" width="28" height="38" rx="6" fill="#ffc93c" stroke="#1b2a41" stroke-width="2.5"/>
+<rect x="336" y="62" width="140" height="150" rx="22" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<circle cx="410" cy="140" r="46" fill="#bdeef0" stroke="#1b2a41" stroke-width="4"/><circle cx="410" cy="140" r="30" fill="#e6f8fa" stroke="#1b2a41" stroke-width="2"/><rect x="452" y="130" width="20" height="20" rx="6" fill="#ff7aa2" stroke="#1b2a41" stroke-width="2.5"/>
+<circle cx="367" cy="88" r="14" fill="#fff" stroke="#1b2a41" stroke-width="3"/><line class="needle" x1="367" y1="88" x2="367" y2="78" stroke="#ff7aa2" stroke-width="3" stroke-linecap="round"/>
+<rect x="444" y="50" width="16" height="14" rx="4" fill="#1b2a41"/>
+<circle class="steam" cx="452" cy="42" r="10" fill="#fff"/><circle class="steam" cx="458" cy="42" r="9" fill="#fff" style="animation-delay:-1s"/><circle class="steam" cx="447" cy="42" r="11" fill="#fff" style="animation-delay:-2s"/>
+<rect x="512" y="70" width="104" height="142" rx="10" fill="none" stroke="#1b2a41" stroke-width="4"/>
+<line x1="514" y1="118" x2="614" y2="118" stroke="#1b2a41" stroke-width="4"/><line x1="514" y1="166" x2="614" y2="166" stroke="#1b2a41" stroke-width="4"/>
+<rect x="524" y="92" width="38" height="22" rx="5" fill="#8b7cf6"/><rect x="566" y="92" width="38" height="22" rx="5" fill="#ff7aa2"/><rect x="524" y="140" width="38" height="22" rx="5" fill="#4cc9f0"/>
+<rect x="524" y="99" width="38" height="5" fill="#4a3826"/><rect x="566" y="99" width="38" height="5" fill="#4a3826"/><rect x="524" y="147" width="38" height="5" fill="#4a3826"/>
+<rect x="10" y="212" width="620" height="16" rx="8" fill="#1b2a41"/><line class="belt" x1="20" y1="220" x2="620" y2="220" stroke="#ffc93c" stroke-width="3"/>
+<g class="box"><rect x="0" y="186" width="46" height="26" rx="6" fill="#ff7aa2" stroke="#1b2a41" stroke-width="2"/><rect x="15" y="180" width="16" height="7" rx="3.5" fill="none" stroke="#1b2a41" stroke-width="3"/><rect class="tape" x="1" y="194" width="44" height="6"/></g>
+<g class="box" style="animation-delay:-3.5s"><rect x="0" y="186" width="46" height="26" rx="6" fill="#8b7cf6" stroke="#1b2a41" stroke-width="2"/><rect x="15" y="180" width="16" height="7" rx="3.5" fill="none" stroke="#1b2a41" stroke-width="3"/><rect class="tape" x="1" y="194" width="44" height="6" style="animation-delay:-3.5s"/></g>
+<g class="box" style="animation-delay:-7s"><rect x="0" y="186" width="46" height="26" rx="6" fill="#4cc9f0" stroke="#1b2a41" stroke-width="2"/><rect x="15" y="180" width="16" height="7" rx="3.5" fill="none" stroke="#1b2a41" stroke-width="3"/><rect class="tape" x="1" y="194" width="44" height="6" style="animation-delay:-7s"/></g>
+<g class="box" style="animation-delay:-10.5s"><rect x="0" y="186" width="46" height="26" rx="6" fill="#ffc93c" stroke="#1b2a41" stroke-width="2"/><rect x="15" y="180" width="16" height="7" rx="3.5" fill="none" stroke="#1b2a41" stroke-width="3"/><rect class="tape" x="1" y="194" width="44" height="6" style="animation-delay:-10.5s"/></g>
+<text x="95" y="254" text-anchor="middle">Lavage</text><text x="249" y="254" text-anchor="middle">Conditionnement</text><text x="406" y="254" text-anchor="middle">Autoclave</text><text x="564" y="254" text-anchor="middle">Stockage</text>
+<text x="320" y="284" text-anchor="middle" style="font-size:13px">La bande de l'indicateur change de couleur dans l'autoclave</text>
+</svg>
+</figure>
+</div>
+</header>
+
+<style>
+.prog{position:sticky;top:0;z-index:9;background:var(--card);border-bottom:3px solid var(--line)}
+.prog .in{display:flex;align-items:center;gap:4px}
+.dot{flex:none;display:flex;align-items:center;gap:6px;padding:10px 8px;text-decoration:none;font-size:14px;font-weight:800;color:var(--mu)}
+.dot svg{width:26px;height:26px;fill:var(--line);transition:fill .3s}.dot.on{color:var(--ink)}.dot.on svg{fill:var(--sun);animation:pop .5s}
+.hud{flex:none;margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--sun);color:#3b2a00;border-radius:999px;padding:6px 14px;font:600 16px Fredoka,sans-serif;white-space:nowrap}
+.hud.pop{animation:pop .4s}
+</style>
+<nav class="prog band" style="padding-block:0" aria-label="Progression">
+<div class="in scroll">
+<a class="dot" data-m="m1" href="#m1"><svg><use href="#star"/></svg>1</a>
+<a class="dot" data-m="m2" href="#m2"><svg><use href="#star"/></svg>2</a>
+<a class="dot" data-m="m3" href="#m3"><svg><use href="#star"/></svg>3</a>
+<a class="dot" data-m="m4" href="#m4"><svg><use href="#star"/></svg>4</a>
+<a class="dot" data-m="m5" href="#m5"><svg><use href="#star"/></svg>5</a>
+<a class="dot" data-m="m6" href="#m6"><svg><use href="#star"/></svg>6</a>
+<a class="dot" data-m="quiz" href="#quiz"><svg><use href="#star"/></svg>Quiz</a>
+<a class="dot" href="#synthese">Synthèse</a>
+<span class="hud" id="hud" aria-label="Score"><svg width="18" height="18" fill="#3b2a00"><use href="#star"/></svg><span id="prog">0</span>/7 · <b id="pts">0</b> pts</span>
+</div>
+</nav>
+
+<style>
+.mis{background:color-mix(in srgb,var(--c) 13%,var(--bg));border-bottom:3px solid color-mix(in srgb,var(--c) 30%,var(--bg))}
+.mh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:16px 32px;align-items:center}
+@media(max-width:700px){.mh{grid-template-columns:minmax(0,1fr)}.mh .pic{max-width:180px;margin-inline:auto;order:-1}}
+.pic svg{width:100%;height:auto;display:block}
+.tag{display:inline-block;background:var(--c);color:#1b2a41;border-radius:999px;padding:4px 14px;font:600 15px Fredoka,sans-serif;margin-bottom:10px}
+.mis.done .tag::after{content:" · réussie !"}
+.say{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:end;margin:12px 0 18px}.say svg{width:64px;height:70px}
+.say .speech{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.say .speech p{margin:.2em 0}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:14px 0}
+.learn div{background:var(--card);border-radius:20px;padding:14px 18px;border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.learn b{display:block;font:600 19px Fredoka,sans-serif;color:var(--tqd)}
+.sort{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin:16px 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 var(--line);transition:transform .2s,border-color .3s,background .3s}
+.card:hover{transform:translateY(-3px)}
+.card b{display:block;line-height:1.3}.card>span{display:inline-block;margin-top:6px;font-size:14px;font-weight:800;background:color-mix(in srgb,var(--c) 30%,transparent);border-radius:999px;padding:2px 10px}
+.card .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.card .bt button{flex:1 1 auto;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:6px 10px;font:600 15px Fredoka,sans-serif}
+.card .bt button:hover{border-color:var(--tq);background:color-mix(in srgb,var(--tq) 12%,var(--bg))}
+.card.ok{border-color:var(--ok);background:var(--okb);box-shadow:0 5px 0 var(--ok);animation:pop .4s}.card.ok .bt{display:none}.card.ok .why{color:var(--ok)}
+.card.ko{border-color:var(--ko);background:var(--kob);animation:shake .4s}.card.ko .why{color:var(--ko)}
+.why{font-size:15px;font-weight:700;margin:8px 0 0}.why:empty{display:none}
+.res-t{font:600 18px Fredoka,sans-serif}.res-t span{color:var(--tqd)}
+.form{display:grid;gap:12px;margin:14px 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 11em;gap:6px 14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;box-shadow:0 4px 0 var(--line)}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+.row label{font-weight:800}.row small{display:block;color:var(--mu);font-size:14px;font-weight:600}
+.row input,.row select{width:100%;min-height:48px;font-size:18px;font-weight:800;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:6px 12px;text-align:right}.row select{text-align:left;font-size:16px}
+input.ok,select.ok{border-color:var(--ok)!important;background:var(--okb)!important}input.ko,select.ko{border-color:var(--ko)!important;background:var(--kob)!important;animation:shake .4s}
+details.hint{margin:10px 0}details.hint summary{cursor:pointer;color:var(--tqd);font-weight:800;min-height:32px}
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin:18px 0}
+.fx div{position:relative;border-radius:20px;padding:16px 18px;background:#1b2a41;color:#fff;opacity:.3;filter:grayscale(1) blur(1px);transition:opacity .6s,filter .6s,transform .6s;transform:scale(.96)}
+.fx div::before{content:"Formule secrète à débloquer";display:block;font-size:13px;font-weight:800;color:var(--sun)}
+.fx.open div{opacity:1;filter:none;transform:none;box-shadow:0 5px 0 var(--sun)}.fx.open div::before{content:"Formule débloquée !"}
+.fx b{display:block;font:500 19px Fredoka,sans-serif}
+</style>
+
+<section class="mis band" id="m1" style="--c:var(--sun)"><div class="in">
+<div class="mh"><div>
+<span class="tag">Mission 1</span>
+<h2>Le grand tri des charges</h2>
+<div class="say"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#clavo" width="120" height="130"/></svg><div class="speech"><p>Voici toutes nos dépenses de janvier. Certaines bougent quand on stérilise plus de boîtes, d'autres pas du tout. À toi de les trier !</p></div></div>
+</div>
+<div class="pic"><svg viewBox="0 0 230 170" aria-hidden="true">
+<g class="float"><rect x="40" y="18" width="56" height="38" rx="8" fill="#fff" stroke="#1b2a41" stroke-width="3" transform="rotate(-12 68 37)"/><path d="M52 34h30M52 44h20" stroke="#4cc9f0" stroke-width="4" stroke-linecap="round" transform="rotate(-12 68 37)"/></g>
+<g class="float" style="animation-delay:-1.5s"><rect x="134" y="10" width="56" height="38" rx="8" fill="#fff" stroke="#1b2a41" stroke-width="3" transform="rotate(10 162 29)"/><path d="M146 26h30M146 36h20" stroke="#ff7aa2" stroke-width="4" stroke-linecap="round" transform="rotate(10 162 29)"/></g>
+<path d="M14 78h92l-10 84H24z" fill="#ffc93c" stroke="#1b2a41" stroke-width="3" stroke-linejoin="round"/>
+<path d="M124 78h92l-10 84h-72z" fill="#4cc9f0" stroke="#1b2a41" stroke-width="3" stroke-linejoin="round"/>
+<rect x="46" y="104" width="28" height="22" rx="5" fill="#1b2a41"/><path d="M51 104v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#1b2a41" stroke-width="4"/>
+<path d="M160 128v-24m-8 8l8-9 8 9M182 104v24m-8-8l8 9 8-9" fill="none" stroke="#1b2a41" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="150" text-anchor="middle" style="font:600 15px Fredoka,sans-serif;fill:#1b2a41">Fixe</text><text x="170" y="150" text-anchor="middle" style="font:600 15px Fredoka,sans-serif;fill:#1b2a41">Variable</text>
+</svg></div></div>
+<div class="learn">
+<div><b>Charge fixe</b>Son montant ne dépend pas du nombre de boîtes traitées sur la période. Exemple : le loyer.</div>
+<div><b>Charge variable</b>Son montant monte ou descend avec le nombre de boîtes traitées. Exemple : les sachets d'emballage.</div>
+</div>
+<p><b>Le bon réflexe :</b> « si on stérilise 100 boîtes de plus, ce montant change-t-il ? »</p>
+<div class="sort" id="sort1"></div>
+<p class="res-t">Bien triées : <span id="c1">0</span> / 12</p>
+<p class="fb" id="fb1" aria-live="polite"></p>
+</div></section>
+
+<section class="mis band" id="m2" style="--c:var(--sky)"><div class="in">
+<div class="mh"><div>
+<span class="tag">Mission 2</span>
+<h2>Combien coûtent nos boîtes ?</h2>
+<div class="say"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#clavo" width="120" height="130"/></svg><div class="speech"><p>En janvier, j'ai stérilisé 1 000 boîtes ! Sors ta calculatrice : combien tout ça nous a-t-il coûté ?</p><p class="ex">Tape seulement des nombres. Les espaces et le symbole € sont acceptés.</p></div></div>
+</div>
+<div class="pic"><svg viewBox="0 0 200 180" aria-hidden="true">
+<text class="float" x="20" y="40" style="font:700 34px Fredoka,sans-serif;fill:#ff7aa2">+</text><text class="float" x="166" y="60" style="font:700 30px Fredoka,sans-serif;fill:#ffc93c;animation-delay:-1s">×</text><text class="float" x="160" y="150" style="font:700 30px Fredoka,sans-serif;fill:#14b8a6;animation-delay:-2s">=</text>
+<rect x="46" y="14" width="108" height="156" rx="20" fill="#8b7cf6" stroke="#1b2a41" stroke-width="3"/>
+<rect x="60" y="28" width="80" height="34" rx="8" fill="#e9fbf8" stroke="#1b2a41" stroke-width="2.5"/><text x="132" y="53" text-anchor="end" style="font:600 20px Fredoka,sans-serif;fill:#1b2a41">52 €</text>
+<g fill="#fff" stroke="#1b2a41" stroke-width="2.5"><rect x="60" y="74" width="22" height="18" rx="6"/><rect x="89" y="74" width="22" height="18" rx="6"/><rect x="118" y="74" width="22" height="18" rx="6" fill="#ffc93c"/><rect x="60" y="100" width="22" height="18" rx="6"/><rect x="89" y="100" width="22" height="18" rx="6"/><rect x="118" y="100" width="22" height="18" rx="6" fill="#ff7aa2"/><rect x="60" y="126" width="22" height="18" rx="6"/><rect x="89" y="126" width="22" height="18" rx="6"/><rect x="118" y="126" width="22" height="30" rx="6" fill="#14b8a6"/><rect x="60" y="150" width="51" height="10" rx="5"/></g>
+</svg></div></div>
+<div class="form" id="f2">
+<div class="row"><label for="a1">Total des charges fixes du mois <small>Additionne les 7 charges fixes.</small></label><input id="a1" inputmode="decimal" data-a="39000" autocomplete="off"></div>
+<div class="row"><label for="a2">Coût variable d'une boîte <small>Additionne les 5 charges variables par boîte.</small></label><input id="a2" inputmode="decimal" data-a="13" autocomplete="off"></div>
+<div class="row"><label for="a3">Coût variable total <small>Coût variable d'une boîte × nombre de boîtes.</small></label><input id="a3" inputmode="decimal" data-a="13000" autocomplete="off"></div>
+<div class="row"><label for="a4">Coût total <small>Charges fixes + coût variable total.</small></label><input id="a4" inputmode="decimal" data-a="52000" autocomplete="off"></div>
+<div class="row"><label for="a5">Coût d'une boîte (coût unitaire) <small>Coût total ÷ nombre de boîtes.</small></label><input id="a5" inputmode="decimal" data-a="52" autocomplete="off"></div>
+</div>
+<details class="hint"><summary>Clavo, un indice s'il te plaît !</summary><p>Charges fixes : 4 000 + 24 000 + 6 000 + 2 000 + 1 000 + 600 + 1 400. Charges variables par boîte : 4 + 2 + 2 + 3 + 2.</p></details>
+<button class="btn chk" data-k="f2">Vérifier mes calculs</button>
+<p class="fb" aria-live="polite"></p>
+<div class="fx" id="x2">
+<div><b>Coût variable total = coût variable unitaire × quantité</b></div>
+<div><b>Coût total = charges fixes + coût variable total</b></div>
+<div><b>Coût unitaire = coût total ÷ quantité</b></div>
+</div>
+</div></section>
+
+<style>.coin{animation:coin 2.2s ease-in infinite}@keyframes coin{0%{transform:translateY(-40px);opacity:0}20%{opacity:1}70%{transform:translateY(22px);opacity:1}85%,100%{transform:translateY(28px);opacity:0}}</style>
+<section class="mis band" id="m3" style="--c:var(--pink)"><div class="in">
+<div class="mh"><div>
+<span class="tag">Mission 3</span>
+<h2>Jackpot ou pas ? Le résultat</h2>
+<div class="say"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#clavo" width="120" height="130"/></svg><div class="speech"><p>Chaque boîte est facturée 60 € HT aux établissements. Alors, on a gagné de l'argent en janvier ?</p></div></div>
+</div>
+<div class="pic"><svg viewBox="0 0 210 170" aria-hidden="true">
+<g class="coin"><circle cx="112" cy="30" r="16" fill="#ffc93c" stroke="#1b2a41" stroke-width="3"/><text x="112" y="37" text-anchor="middle" style="font:700 18px Fredoka,sans-serif;fill:#1b2a41">€</text></g>
+<ellipse cx="105" cy="104" rx="72" ry="50" fill="#ff9ab8" stroke="#1b2a41" stroke-width="3"/>
+<path d="M58 66l-8-22 26 12z" fill="#ff7aa2" stroke="#1b2a41" stroke-width="3" stroke-linejoin="round"/>
+<rect x="96" y="52" width="32" height="7" rx="3.5" fill="#1b2a41"/>
+<ellipse cx="38" cy="108" rx="16" ry="13" fill="#ff7aa2" stroke="#1b2a41" stroke-width="3"/><circle cx="33" cy="106" r="2.5" fill="#1b2a41"/><circle cx="43" cy="106" r="2.5" fill="#1b2a41"/>
+<circle cx="66" cy="90" r="4.5" fill="#1b2a41"/><circle cx="67.5" cy="88.5" r="1.5" fill="#fff"/>
+<rect x="62" y="146" width="18" height="18" rx="6" fill="#ff7aa2" stroke="#1b2a41" stroke-width="3"/><rect x="128" y="146" width="18" height="18" rx="6" fill="#ff7aa2" stroke="#1b2a41" stroke-width="3"/>
+<path d="M176 98q14-4 10 10" fill="none" stroke="#1b2a41" stroke-width="3" stroke-linecap="round"/>
+</svg></div></div>
+<div class="form" id="f3">
+<div class="row"><label for="b1">Chiffre d'affaires (CA) <small>Prix de vente HT × nombre de boîtes.</small></label><input id="b1" inputmode="decimal" data-a="60000" autocomplete="off"></div>
+<div class="row"><label for="b2">Résultat <small>CA − coût total (mission 2).</small></label><input id="b2" inputmode="decimal" data-a="8000" autocomplete="off"></div>
+<div class="row"><label for="b3">Ce résultat est… <small>Positif ou négatif ?</small></label><select id="b3" data-a="b"><option value="">Choisir</option><option value="b">un bénéfice</option><option value="p">une perte</option></select></div>
+<div class="row"><label for="b4">Taux de rentabilité, en % <small>Résultat ÷ CA × 100, arrondi à 0,01.</small></label><input id="b4" inputmode="decimal" data-a="13.33" data-t="0.011" autocomplete="off"></div>
+</div>
+<button class="btn chk" data-k="f3">Vérifier</button>
+<p class="fb" aria-live="polite"></p>
+<div class="fx" id="x3">
+<div><b>CA = prix de vente HT × quantité vendue</b></div>
+<div><b>Résultat = CA − coût total</b>Positif : bénéfice. Négatif : perte.</div>
+<div><b>Taux de rentabilité = résultat ÷ CA × 100</b>Ce qui reste en bénéfice sur 100 € facturés.</div>
+</div>
+</div></section>
+
+<style>
+.sim{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(14px,2vw,24px);margin:16px 0;box-shadow:0 5px 0 var(--line)}
+.sim input[type=range]{width:100%;height:40px;accent-color:var(--lil)}
+.simv{font:600 clamp(30px,3.6vw,40px) Fredoka,sans-serif;color:var(--lil);font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:10px;margin:12px 0}.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.bar i{display:block;height:26px;border-radius:0 13px 13px 0;background:var(--tq);transition:width .4s cubic-bezier(.3,1.4,.5,1)}.bar.c i{background:var(--pink)}.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.verdict{display:inline-block;border-radius:999px;padding:6px 16px;font:600 17px Fredoka,sans-serif;transition:.3s}.verdict.ok{background:var(--okb);color:var(--ok)}.verdict.ko{background:var(--kob);color:var(--ko)}
+.steps{display:grid;gap:14px;margin:16px 0}
+.st{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 18px;box-shadow:0 4px 0 var(--line)}
+.st h4{margin:0 0 10px;font-size:19px}
+.st .op{display:grid;gap:8px}.st .op button{text-align:left;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:8px 14px;font-size:16px;font-weight:600}
+.st .op button:hover{border-color:var(--lil)}.st .op button.ko{border-color:var(--ko);background:var(--kob);animation:shake .4s}
+.st.ok{border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}.st.ok .op{display:none}
+.com{background:#1b2a41;color:#fff;border-radius:22px;padding:18px 20px;margin-top:10px;box-shadow:0 5px 0 var(--lil)}.com p{margin:0}.com span{animation:pop .4s}.com span:empty::before{content:"…";opacity:.6}
+</style>
+<section class="mis band" id="m4" style="--c:var(--lil)"><div class="in">
+<div class="mh"><div>
+<span class="tag">Mission 4</span>
+<h2>Alerte février : enquête sur le résultat</h2>
+<div class="say"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#clavo-oups" width="120" height="130"/></svg><div class="speech"><p>Aïe ! Début février, la Polyclinique des Rives a confié une partie de ses instruments à un autre prestataire. Je n'ai stérilisé que <b>800 boîtes</b>. Prix et charges n'ont pas bougé. Mène l'enquête !</p></div></div>
+</div>
+<div class="pic"><svg viewBox="0 0 220 170" aria-hidden="true">
+<line x1="20" y1="150" x2="200" y2="150" stroke="#1b2a41" stroke-width="3" stroke-linecap="round"/><line x1="20" y1="150" x2="20" y2="14" stroke="#1b2a41" stroke-width="3" stroke-linecap="round"/>
+<rect x="34" y="50" width="30" height="100" rx="6" fill="#14b8a6" stroke="#1b2a41" stroke-width="2.5"/><rect x="76" y="62" width="30" height="88" rx="6" fill="#4cc9f0" stroke="#1b2a41" stroke-width="2.5"/><rect x="118" y="98" width="30" height="52" rx="6" fill="#ff7aa2" stroke="#1b2a41" stroke-width="2.5"/>
+<path d="M40 38q50 0 96 46" fill="none" stroke="#c4486a" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/><path d="M128 72l10 14-17 1" fill="none" stroke="#c4486a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="float"><circle cx="170" cy="70" r="24" fill="#e6f8fa" stroke="#1b2a41" stroke-width="5"/><path d="M188 88l18 20" stroke="#1b2a41" stroke-width="8" stroke-linecap="round"/><text x="170" y="78" text-anchor="middle" style="font:700 22px Fredoka,sans-serif;fill:#8b7cf6">?</text></g>
+</svg></div></div>
+<div class="form" id="f4">
+<div class="row"><label for="d1">CA de février</label><input id="d1" inputmode="decimal" data-a="48000" autocomplete="off"></div>
+<div class="row"><label for="d2">Coût total de février <small>39 000 + 13 × 800.</small></label><input id="d2" inputmode="decimal" data-a="49400" autocomplete="off"></div>
+<div class="row"><label for="d3">Résultat de février <small>N'oublie pas le signe « − » si c'est une perte.</small></label><input id="d3" inputmode="decimal" data-a="-1400" autocomplete="off"></div>
+<div class="row"><label for="d4">Coût d'une boîte en février</label><input id="d4" inputmode="decimal" data-a="61.75" autocomplete="off"></div>
+</div>
+<button class="btn chk" data-k="f4">Vérifier</button>
+<p class="fb" aria-live="polite"></p>
+
+<h3>Le simulateur de Clavo</h3>
+<div class="sim">
+<label for="sq" style="font-weight:800">Nombre de boîtes stérilisées dans le mois : <span class="simv" id="sqv">800</span></label>
+<input type="range" id="sq" min="500" max="1500" step="10" value="800">
+<div class="bars">
+<div class="bar"><span>Chiffre d'affaires</span><i id="sbCA"></i><b id="sCA"></b></div>
+<div class="bar c"><span>Coût total</span><i id="sbCT"></i><b id="sCT"></b></div>
+</div>
+<p style="margin:6px 0">Coût d'une boîte : <b id="sCU"></b> pour un prix de 60 €. <span class="verdict" id="sR"></span></p>
+<p class="ex">Les charges fixes (39 000 €) ne bougent pas : moins il y a de boîtes, plus chaque boîte en porte une grosse part.</p>
+<div class="row" style="margin-top:12px"><label for="d5">Défi bonus : combien de boîtes au minimum (par dizaine) pour ne plus être en perte ? <small>Cherche avec le curseur.</small></label><input id="d5" inputmode="numeric" autocomplete="off"></div>
+<button class="btn" id="defi" style="margin-top:14px">Vérifier le défi</button>
+<p class="fb" id="fbdefi" aria-live="polite"></p>
+</div>
+
+<h3>Construis ton commentaire en 4 étapes</h3>
+<p>Pour chaque étape, choisis la phrase la plus juste. Ton commentaire se construit tout seul en dessous.</p>
+<div class="steps" id="steps"></div>
+<div class="com"><p><b>Mon commentaire :</b> <span id="cm0"></span> <span id="cm1"></span> <span id="cm2"></span> <span id="cm3"></span></p></div>
+</div></section>
+
+<style>
+.stk{display:flex;height:62px;border-radius:20px;overflow:hidden;margin:14px 0 6px;background:var(--line);border:3px solid #1b2a41}
+.stk div{display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden;font:600 16px Fredoka,sans-serif;width:0;transition:width 1.4s cubic-bezier(.3,1.3,.5,1)}
+.stk .ci{background:#c7d6de;color:#1b2a41}.stk .va{background:var(--tq);color:#06302c}
+.vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.vs div{background:var(--card);border-radius:18px;padding:12px 14px;border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.vs b{display:block;font:600 clamp(22px,2.8vw,30px) Fredoka,sans-serif;font-variant-numeric:tabular-nums}.vs div:nth-child(1) b{color:var(--ko)}.vs div:nth-child(2) b{color:var(--tqd)}.vs div:nth-child(3) b{color:#6a5ad6}.vs span{font-size:14px;font-weight:700;color:var(--mu)}
+@media(max-width:520px){.vs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="mis band" id="m5" style="--c:var(--tq)"><div class="in">
+<div class="mh"><div>
+<span class="tag">Mission 5</span>
+<h2>La vraie richesse : la valeur ajoutée</h2>
+<div class="say"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#clavo" width="120" height="130"/></svg><div class="speech"><p>Secret de pro : notre chiffre d'affaires, ce n'est pas notre richesse ! Une partie de cet argent repart chez nos fournisseurs. Ce qu'on crée vraiment, c'est la valeur ajoutée.</p></div></div>
+</div>
+<div class="pic"><svg viewBox="0 0 220 180" aria-hidden="true">
+<rect x="70" y="8" width="80" height="44" rx="12" fill="#ff7aa2" stroke="#1b2a41" stroke-width="3"/><text x="110" y="36" text-anchor="middle" style="font:600 17px Fredoka,sans-serif;fill:#1b2a41">CA</text>
+<path d="M110 54v30M110 84l-50 26M110 84l40 14" fill="none" stroke="#1b2a41" stroke-width="3" stroke-dasharray="6 5"/>
+<g transform="translate(14 104)"><rect x="0" y="12" width="54" height="30" rx="6" fill="#c7d6de" stroke="#1b2a41" stroke-width="3"/><path d="M54 20h18l10 12v10H54z" fill="#4cc9f0" stroke="#1b2a41" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="46" r="8" fill="#1b2a41"/><circle cx="66" cy="46" r="8" fill="#1b2a41"/><text x="27" y="33" text-anchor="middle" style="font:600 14px Fredoka,sans-serif;fill:#1b2a41">CI</text></g>
+<g transform="translate(130 90)"><path d="M8 18h64l-6 70H14z" fill="#14b8a6" stroke="#1b2a41" stroke-width="3" stroke-linejoin="round"/><rect x="4" y="8" width="72" height="12" rx="6" fill="#ffc93c" stroke="#1b2a41" stroke-width="3"/><text x="40" y="62" text-anchor="middle" style="font:600 18px Fredoka,sans-serif;fill:#06302c">VA</text>
+<path class="float" d="M84 0l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffc93c"/></g>
+</svg></div></div>
+<div class="learn">
+<div><b>Consommations intermédiaires (CI)</b>Biens et services achetés à d'autres entreprises et consommés pour produire : emballages, produits, énergie, loyer, transport, maintenance…</div>
+<div><b>Valeur ajoutée (VA)</b>Richesse créée par l'entreprise : VA = production − consommations intermédiaires. Pour une entreprise de services, la production correspond au CA.</div>
+</div>
+<p><b>Le bon réflexe :</b> « est-ce acheté à une autre entreprise et consommé pour produire ? »</p>
+<div class="sort" id="sort5"></div>
+<p class="res-t">Bien identifiées : <span id="c5">0</span> / 12</p>
+<p class="fb" id="fb5" aria-live="polite"></p>
+<div class="form" id="f5">
+<div class="row"><label for="e1">Total des consommations intermédiaires de janvier <small>CI fixes + CI variables × 1 000 boîtes.</small></label><input id="e1" inputmode="decimal" data-a="20000" autocomplete="off"></div>
+<div class="row"><label for="e2">Valeur ajoutée de janvier <small>CA − CI.</small></label><input id="e2" inputmode="decimal" data-a="40000" autocomplete="off"></div>
+</div>
+<details class="hint"><summary>Clavo, un indice s'il te plaît !</summary><p>CI fixes : loyer, maintenance, assurance = 7 000 €. CI variables : les 5 charges par boîte, soit 13 € × 1 000.</p></details>
+<button class="btn chk" data-k="f5">Vérifier</button>
+<p class="fb" aria-live="polite"></p>
+<div class="stk" role="img" aria-label="Le chiffre d'affaires de 60 000 euros se compose de 20 000 euros de consommations intermédiaires et de 40 000 euros de valeur ajoutée"><div class="ci" id="kci">CI 20 000 €</div><div class="va" id="kva">Valeur ajoutée 40 000 €</div></div>
+<p class="ex">La barre entière, c'est le CA de janvier (60 000 €). Elle se remplit quand tes calculs sont justes.</p>
+<div class="vs"><div><b>60 000 €</b><span>CA : ce que l'entreprise vend</span></div><div><b>40 000 €</b><span>VA : la richesse qu'elle crée</span></div><div><b>8 000 €</b><span>Résultat : ce qui lui reste</span></div></div>
+<div class="fx" id="x5"><div><b>VA = production − consommations intermédiaires</b>Salaires, impôts, intérêts et amortissements ne sont pas des CI : ce sont des parts de la VA.</div></div>
+</div></section>
+
+<style>
+.rep{display:grid;gap:10px;margin:16px 0}.rep div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 9em;gap:12px;align-items:center;font-weight:700;font-size:15px}
+.rep i{display:block;height:28px;border-radius:0 14px 14px 0;width:0;transition:width 1.4s cubic-bezier(.3,1.3,.5,1)}
+.rep b{text-align:right;font-variant-numeric:tabular-nums}@media(max-width:600px){.rep div{grid-template-columns:minmax(0,1fr) auto}.rep i{grid-column:1/-1;grid-row:2}}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.split label{display:block;font-weight:800}.split input[type=range]{width:100%;height:40px;accent-color:var(--lil)}
+.pie{display:flex;height:50px;border-radius:16px;overflow:hidden;margin:12px 0;border:3px solid #1b2a41}.pie div{display:flex;align-items:center;justify-content:center;font:600 15px Fredoka,sans-serif;color:#1b2a41;white-space:nowrap;overflow:hidden;transition:width .4s}
+.p1{background:var(--sky)}.p2{background:var(--tq)}.p3{background:var(--sun)}
+.doc{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px;margin:16px 0;box-shadow:0 4px 0 var(--line)}.doc h4{margin:0 0 8px;font-size:19px}
+.mcq{display:grid;gap:8px;margin:10px 0}.mcq button{text-align:left;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:8px 14px;font-size:16px;font-weight:600}
+.mcq button:hover{border-color:var(--lil)}.mcq button.ok{border-color:var(--ok);background:var(--okb);animation:pop .4s}.mcq button.ko{border-color:var(--ko);background:var(--kob);animation:shake .4s}.mcq button:disabled{cursor:default}
+.slice{transform-origin:100px 82px;animation:slice 3s ease-in-out infinite}@keyframes slice{50%{transform:translate(10px,-8px)}}
+</style>
+<section class="mis band" id="m6" style="--c:var(--sun)"><div class="in">
+<div class="mh"><div>
+<span class="tag">Mission 6</span>
+<h2>Le partage du gâteau</h2>
+<div class="say"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#clavo" width="120" height="130"/></svg><div class="speech"><p>Nos 40 000 € de valeur ajoutée, c'est un gâteau ! Il est partagé entre tous ceux qui ont aidé à le préparer… ou qui ont des droits dessus.</p><p class="ex">Simplification du cours : les salaires (24 000 €) comprennent 25 % de cotisations sociales.</p></div></div>
+</div>
+<div class="pic"><svg viewBox="0 0 200 170" aria-hidden="true">
+<ellipse cx="100" cy="132" rx="90" ry="22" fill="#fff" stroke="#1b2a41" stroke-width="3"/>
+<path d="M100 82L100 30A52 52 0 0 1 128 126Z" fill="#4cc9f0" stroke="#1b2a41" stroke-width="3" stroke-linejoin="round"/>
+<path d="M100 82L128 126A52 52 0 0 1 59 114Z" fill="#14b8a6" stroke="#1b2a41" stroke-width="3" stroke-linejoin="round"/>
+<path d="M100 82L59 114A52 52 0 0 1 49 72Z" fill="#8b7cf6" stroke="#1b2a41" stroke-width="3" stroke-linejoin="round"/>
+<path d="M100 82L49 72A52 52 0 0 1 60 48Z" fill="#ff7aa2" stroke="#1b2a41" stroke-width="3" stroke-linejoin="round"/>
+<g class="slice"><path d="M100 82L60 48A52 52 0 0 1 100 30Z" fill="#ffc93c" stroke="#1b2a41" stroke-width="3" stroke-linejoin="round"/><circle cx="86" cy="36" r="7" fill="#ff7aa2" stroke="#1b2a41" stroke-width="2.5"/></g>
+</svg></div></div>
+<h3 style="margin-top:0">Étape A : calcule les parts</h3>
+<div class="form" id="f6">
+<div class="row"><label for="g1">Cotisations sociales versées aux organismes sociaux <small>24 000 × 25 %.</small></label><input id="g1" inputmode="decimal" data-a="6000" autocomplete="off"></div>
+<div class="row"><label for="g2">Part qui revient aux salariés <small>24 000 − cotisations sociales.</small></label><input id="g2" inputmode="decimal" data-a="18000" autocomplete="off"></div>
+<div class="row"><label for="g3">Part gardée par l'entreprise et ses associés <small>Amortissement (6 000) + bénéfice (8 000).</small></label><input id="g3" inputmode="decimal" data-a="14000" autocomplete="off"></div>
+<div class="row"><label for="g4">Part des salariés en % de la VA <small>Part des salariés ÷ VA × 100.</small></label><input id="g4" inputmode="decimal" data-a="45" autocomplete="off"></div>
+</div>
+<button class="btn chk" data-k="f6">Vérifier</button>
+<p class="fb" aria-live="polite"></p>
+
+<h3>Étape B : qui reçoit quoi ?</h3>
+<div class="form" id="f6b">
+<div class="row"><label for="h1">Salariés</label><select id="h1" data-a="s"></select></div>
+<div class="row"><label for="h2">Organismes sociaux</label><select id="h2" data-a="c"></select></div>
+<div class="row"><label for="h3">État et collectivités</label><select id="h3" data-a="i"></select></div>
+<div class="row"><label for="h4">Banque (prêteur)</label><select id="h4" data-a="t"></select></div>
+<div class="row"><label for="h5">Entreprise et associés</label><select id="h5" data-a="a"></select></div>
+</div>
+<button class="btn chk" data-k="f6b">Vérifier</button>
+<p class="fb" aria-live="polite"></p>
+<div class="rep" id="rep">
+<div><span>Salariés (salaires)</span><i data-w="45" style="background:var(--sky)"></i><b>18 000 € · 45 %</b></div>
+<div><span>Organismes sociaux (cotisations)</span><i data-w="15" style="background:var(--lil)"></i><b>6 000 € · 15 %</b></div>
+<div><span>Entreprise et associés (amortissement + bénéfice)</span><i data-w="35" style="background:var(--tq)"></i><b>14 000 € · 35 %</b></div>
+<div><span>État (impôts et taxes)</span><i data-w="3.5" style="background:var(--pink)"></i><b>1 400 € · 3,5 %</b></div>
+<div><span>Banque (intérêts)</span><i data-w="1.5" style="background:var(--sun)"></i><b>600 € · 1,5 %</b></div>
+</div>
+<p class="ex">Les parts du gâteau se dessinent quand l'étape B est juste. Part = montant ÷ VA × 100 ; le total fait 100 %.</p>
+
+<h3>Étape C : que faire du bénéfice de 8 000 € ?</h3>
+<p>La direction peut donner des <b>primes</b> aux salariés, garder le bénéfice <b>en réserve</b> pour investir (autofinancement) ou verser des <b>dividendes</b> aux associés. Teste des partages :</p>
+<div class="sim">
+<div class="split">
+<label for="r1">Primes aux salariés : <span id="r1v"></span><input type="range" id="r1" min="0" max="8000" step="500" value="2000"></label>
+<label for="r2">Dividendes aux associés : <span id="r2v"></span><input type="range" id="r2" min="0" max="8000" step="500" value="2000"></label>
+</div>
+<p style="margin:4px 0;font-weight:800">Mis en réserve par l'entreprise : <span id="r3v"></span></p>
+<div class="pie" aria-hidden="true"><div class="p1" id="pp1"></div><div class="p2" id="pp2"></div><div class="p3" id="pp3"></div></div>
+<p id="rmsg" aria-live="polite" style="margin:0;font-weight:700"></p>
+</div>
+<div class="doc">
+<h4>Compte rendu de la réunion de direction (mars)</h4>
+<p style="margin:0">L'autoclave n° 2, installé il y a 14 ans, est tombé en panne trois fois ce trimestre. Deux agents de stérilisation expérimentés ont reçu une offre d'un autre employeur. Les deux associés déclarent : « Nous pouvons attendre l'an prochain pour les dividendes. »</p>
+</div>
+<p><b>Quel partage du bénéfice est le plus cohérent avec ce compte rendu ?</b></p>
+<div class="mcq" id="mq6"></div>
+<p class="fb" id="fb6" aria-live="polite"></p>
+</div></section>
+
+<style>.tw{animation:tw 1.6s ease-in-out infinite}@keyframes tw{50%{opacity:.2;transform:scale(.6)}}</style>
+<section class="mis band" id="quiz" style="--c:var(--pink)"><div class="in">
+<div class="mh"><div>
+<span class="tag">Quiz final</span>
+<h2>Le défi final de Clavo</h2>
+<div class="say"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#clavo" width="120" height="130"/></svg><div class="speech"><p>6 questions pour gagner la dernière étoile. Bonne réponse du premier coup : bonus de points !</p></div></div>
+<p class="res-t">Score au premier essai : <span id="qs">0</span> / 6</p>
+</div>
+<div class="pic"><svg viewBox="0 0 180 170" aria-hidden="true">
+<path class="tw" d="M22 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ff7aa2" style="transform-origin:22px 40px"/><path class="tw" d="M156 52l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#4cc9f0" style="transform-origin:156px 62px;animation-delay:-.8s"/><path class="tw" d="M148 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#8b7cf6" style="transform-origin:148px 19px;animation-delay:-.4s"/>
+<path d="M50 22h80v34a40 40 0 0 1-80 0z" fill="#ffc93c" stroke="#1b2a41" stroke-width="3"/>
+<path d="M50 34H32a18 18 0 0 0 22 26M130 34h18a18 18 0 0 1-22 26" fill="none" stroke="#1b2a41" stroke-width="5"/>
+<rect x="80" y="94" width="20" height="26" fill="#ffc93c" stroke="#1b2a41" stroke-width="3"/><rect x="56" y="118" width="68" height="20" rx="6" fill="#8b7cf6" stroke="#1b2a41" stroke-width="3"/><rect x="46" y="136" width="88" height="16" rx="6" fill="#1b2a41"/>
+<use href="#star" x="74" y="34" width="32" height="32" fill="#fff"/>
+</svg></div></div>
+<div id="qz"></div>
+</div></section>
+
+<style>
+#synthese{background:#1b2a41;color:#fff}
+#synthese .ex{color:#cfe0ea}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch;margin:22px 0}
+.flow div{background:var(--c);color:#1b2a41;border-radius:20px;padding:14px;position:relative;font-weight:700;font-size:15px;animation:rise .7s both}
+.flow div:nth-child(2){animation-delay:.15s}.flow div:nth-child(3){animation-delay:.3s}.flow div:nth-child(4){animation-delay:.45s}.flow div:nth-child(5){animation-delay:.6s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.flow b{display:block;font:600 clamp(20px,2.4vw,26px) Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.flow div:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);font:700 22px Fredoka,sans-serif;color:#fff;z-index:1}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr);gap:20px}.flow div:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-24px;transform:translateX(-50%)}}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:18px 0 26px}
+.bdg{text-align:center;font-weight:800;font-size:14px;filter:grayscale(1);opacity:.35;transition:filter .6s,opacity .6s}.bdg svg{width:84px;height:92px;display:block;margin:0 auto 4px}
+.bdg.on{filter:none;opacity:1;animation:pop .6s}
+.sy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:18px 0}
+.sy div{background:var(--card);color:var(--ink);border-radius:20px;padding:16px 18px;border-top:8px solid var(--c)}.sy h3{margin:0 0 6px;font-size:19px}
+.sy p{margin:.3em 0;font-size:15.5px}
+.win{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:center;background:rgba(255,255,255,.08);border-radius:22px;padding:12px 16px;max-width:760px}.win svg{width:90px;height:98px}
+#copy{background:var(--sun);color:#3b2a00;box-shadow:0 5px 0 #c99410}
+</style>
+<section class="band" id="synthese"><div class="in">
+<h2>Synthèse : de l'activité au partage de la richesse</h2>
+<div class="win"><svg class="float" viewBox="0 0 120 130" aria-hidden="true"><use href="#clavo" width="120" height="130"/></svg><p id="wmsg" style="margin:0;font-weight:700">Réussis les missions pour débloquer tes badges. Voici ce qu'il faut retenir de ton stage chez Stéri'Val.</p></div>
+<div class="badges" id="badges"></div>
+<div class="flow">
+<div style="--c:var(--pink)">Stéri'Val vend<b>60 000 €</b>CA : 1 000 boîtes × 60 €</div>
+<div style="--c:#c7d6de">Elle paie ses fournisseurs<b>− 20 000 €</b>Consommations intermédiaires</div>
+<div style="--c:var(--tq)">Elle crée une richesse<b>40 000 €</b>Valeur ajoutée</div>
+<div style="--c:var(--sky)">Elle la partage<b>45 % · 15 % · 35 %…</b>Salariés, organismes sociaux, entreprise, État, banque</div>
+<div style="--c:var(--sun)">Il lui reste<b>8 000 €</b>Résultat : CA − coût total (52 000 €)</div>
+</div>
+<div class="sy" id="trace">
+<div style="--c:var(--sun)"><h3>1. Les charges</h3><p><b>Charge fixe</b> : ne dépend pas du niveau d'activité (loyer, salaires mensuels, amortissement, assurance).</p><p><b>Charge variable</b> : varie avec l'activité (emballages, produits, énergie des cycles, transport).</p></div>
+<div style="--c:var(--sky)"><h3>2. Les coûts</h3><p>Coût total = charges fixes + coût variable total.</p><p>Coût unitaire = coût total ÷ quantité. Il baisse quand l'activité augmente, car les charges fixes sont réparties sur plus d'unités.</p></div>
+<div style="--c:var(--pink)"><h3>3. CA et résultat</h3><p>CA = prix de vente HT × quantité.</p><p>Résultat = CA − coût total : bénéfice s'il est positif, perte s'il est négatif.</p><p>Taux de rentabilité = résultat ÷ CA × 100.</p></div>
+<div style="--c:var(--lil)"><h3>4. Commenter un résultat</h3><p>Constater (bénéfice ou perte, montant), comparer (période précédente, objectif), expliquer (activité, prix, charges), proposer (clients, prix, charges).</p></div>
+<div style="--c:var(--tq)"><h3>5. La valeur ajoutée</h3><p>VA = production − consommations intermédiaires. C'est la richesse créée par l'entreprise.</p><p>Ne pas confondre : CA &gt; VA &gt; résultat.</p></div>
+<div style="--c:var(--sun)"><h3>6. La répartition</h3><p>Salariés : salaires. Organismes sociaux : cotisations. État : impôts et taxes. Prêteurs : intérêts. Associés : dividendes. Entreprise : autofinancement.</p><p>Le dirigeant fait un <b>choix de partage</b> : favoriser les salariés, l'investissement ou les associés.</p></div>
+</div>
+<button class="btn" id="copy">Copier la synthèse</button> <span id="copied" class="ex" aria-live="polite"></span>
+</div></section>
+
+<style>#sources{font-size:15px}#sources li{margin:.4em 0}</style>
+<section class="band" id="sources"><div class="in">
+<h2 style="font-size:24px">Sources</h2>
+<ul>
+<li>Ministère de l'Éducation nationale, programme d'économie-gestion des classes préparant au baccalauréat professionnel, <i>BO</i> spécial n° 5 du 11 avril 2019 : <a href="https://www.education.gouv.fr/pid285/bulletin_officiel.html?cid_bo=140773">education.gouv.fr</a> ; texte du programme (février 2019) : <a href="https://education.gouv.fr/media/602/download">education.gouv.fr/media/602</a></li>
+<li>Eduscol, ressource d'accompagnement (capacités de la question « Comment une entreprise crée-t-elle de la valeur ? ») : <a href="https://eduscol.education.fr/document/25672/download">eduscol.education.fr/document/25672</a></li>
+<li>Insee, définition « Valeur ajoutée (au sens de la statistique d'entreprise) » : <a href="https://www.insee.fr/fr/metadonnees/definition/c2334">insee.fr/fr/metadonnees/definition/c2334</a></li>
+<li>Vie-publique.fr, « Qu'est-ce que la valeur ajoutée ? » : <a href="https://www.vie-publique.fr/fiches/270050-quest-ce-que-la-valeur-ajoutee">vie-publique.fr/fiches/270050</a></li>
+</ul>
+<p style="font-weight:700;margin-bottom:6px">Cours conçu par LEGER Isabelle, professeure d'économie-gestion · LP Marie Marvingt, Tomblaine</p>
+<p class="ex">Stéri'Val, ses clients, la mascotte Clavo et tous les chiffres sont fictifs et simplifiés pour le cours (taux de cotisations sociales de 25 % retenu par convention).</p>
+</div></section>
+
+<style>
+#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#coach{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:12px;z-index:40;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
+#coach svg{width:62px;height:68px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.12))}
+#cb{margin:0 0 30px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px 18px 4px 18px;padding:8px 14px;font:600 16px Fredoka,sans-serif;max-width:210px;opacity:0;transform:translateY(8px) scale(.9);transition:opacity .25s,transform .25s}
+#coach.show #cb{opacity:1;transform:none}#coach.jump svg{animation:jump .6s}#coach.sad svg{animation:shake .5s}
+@keyframes jump{30%{transform:translateY(-22px) rotate(-6deg)}60%{transform:translateY(0)}80%{transform:translateY(-6px)}}
+</style>
+<canvas id="conf" aria-hidden="true"></canvas>
+<div id="coach" aria-live="polite"><p id="cb"></p><svg viewBox="0 0 120 130" aria-hidden="true"><use id="cu" href="#clavo" width="120" height="130"/></svg></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const nf=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2});
+const eur=n=>nf.format(n)+' €';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const parse=v=>{const s=String(v).replace(/[\s  €%]/g,'').replace(',','.').replace(/[−–]/g,'-');return s===''?NaN:Number(s)};
+
+/* confettis */
+const cv=$('#conf'),cx=cv.getContext('2d');let P=[],run=false;
+function size(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();
+const cols=['#14b8a6','#ffc93c','#ff7aa2','#8b7cf6','#4cc9f0'];
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.t<110&&p.y<innerHeight+30);
+for(const p of P){p.t++;p.vy+=.22;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=Math.max(0,1-p.t/110);cx.fillStyle=p.c;
+if(p.s===0){cx.beginPath();cx.arc(0,0,p.r*.6,0,7);cx.fill()}else if(p.s===1)cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);else{cx.beginPath();cx.moveTo(0,-p.r*.7);cx.lineTo(p.r*.6,p.r*.5);cx.lineTo(-p.r*.6,p.r*.5);cx.fill()}cx.restore()}
+if(P.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,innerWidth,innerHeight)}}
+function burst(x,y,n,sp){if(reduce)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=(sp||5)*(.4+Math.random());P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(sp||5)*.6,r:6+Math.random()*6,c:cols[i%5],t:0,a:Math.random()*6,va:(Math.random()-.5)*.3,s:i%3})}if(!run){run=true;requestAnimationFrame(tick)}}
+function party(){burst(innerWidth*.2,innerHeight*.35,60,9);burst(innerWidth*.5,innerHeight*.25,70,10);burst(innerWidth*.8,innerHeight*.35,60,9)}
+const at=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+
+/* mascotte coach */
+const coach=$('#coach');let ct;
+const yay=['Bravo !','Trop fort !','Génial !','Yes, c’est ça !','Bien joué !','Tu gères !'],oups=['Oups, presque !','Pas tout à fait…','Réessaie, tu vas y arriver !','Relis la consigne, tu y es presque !'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function say(t,ok){$('#cb').textContent=t;$('#cu').setAttribute('href',ok?'#clavo':'#clavo-oups');coach.classList.remove('jump','sad');void coach.offsetWidth;coach.classList.add('show',ok?'jump':'sad');clearTimeout(ct);ct=setTimeout(()=>coach.classList.remove('show'),2600)}
+
+/* points */
+let pts=0;function add(n){pts+=n;$('#pts').textContent=pts;const h=$('#hud');h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop')}
+
+/* compteurs */
+function count(el,to,suf){if(reduce){el.textContent=nf.format(to)+suf;return}const t0=performance.now(),d=1300;const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-(1-k)**3;el.textContent=nf.format(Math.round(to*e))+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+$$('[data-count]').forEach(el=>count(el,+el.dataset.count,el.dataset.suf||''));
+
+/* badges */
+const bd=[['m1','Trieur pro','#ffc93c'],['m2','As du calcul','#4cc9f0'],['m3','Chasseur de bénéfice','#ff7aa2'],['m4','Détective du résultat','#8b7cf6'],['m5','Créateur de valeur','#14b8a6'],['m6','Grand partageur','#ffc93c'],['quiz','Champion du quiz','#ff7aa2']];
+$('#badges').innerHTML=bd.map(b=>'<div class="bdg" id="bd-'+b[0]+'"><svg viewBox="0 0 84 92"><path d="M24 58l-8 30 14-7 8 10 6-26M60 58l8 30-14-7-8 10-6-26" fill="#8b7cf6" stroke="#1b2a41" stroke-width="2.5" stroke-linejoin="round"/><circle cx="42" cy="40" r="32" fill="'+b[2]+'" stroke="#1b2a41" stroke-width="3"/><circle cx="42" cy="40" r="23" fill="#fff" stroke="#1b2a41" stroke-width="2"/><use href="#star" x="27" y="25" width="30" height="30" fill="'+b[2]+'"/></svg>'+b[1]+'</div>').join('');
+
+/* progression */
+const parts={m1:['sort'],m2:['f2'],m3:['f3'],m4:['f4','com'],m5:['sort','f5'],m6:['f6','f6b','choix'],quiz:['q']};
+const names={m1:'Mission 1',m2:'Mission 2',m3:'Mission 3',m4:'Mission 4',m5:'Mission 5',m6:'Mission 6',quiz:'Quiz'};
+const got={},done=new Set();
+function partDone(m,p){(got[m]=got[m]||new Set()).add(p);if(parts[m].every(x=>got[m].has(x))&&!done.has(m)){done.add(m);
+$$('.dot[data-m="'+m+'"]').forEach(d=>d.classList.add('on'));$('#'+m).classList.add('done');$('#prog').textContent=done.size;$('#bd-'+m).classList.add('on');add(50);
+setTimeout(()=>{party();say(done.size===7?'Mission accomplie ! Tu es expert !':names[m]+' réussie ! +1 étoile',true)},350);
+$('#wmsg').textContent=done.size===7?'Mission accomplie : 7 étoiles sur 7 et tous les badges ! Tu es maintenant expert de la création de valeur chez Stéri’Val.':'Tu as gagné '+done.size+' étoile'+(done.size>1?'s':'')+' sur 7. Continue pour débloquer tous les badges !'}}
+const mOf={f2:'m2',f3:'m3',f4:'m4',f5:'m5',f6:'m6',f6b:'m6'};
+
+/* charges */
+const ch=[
+['Loyer des locaux de stérilisation','4 000 € par mois','F',1,'Le loyer est le même quel que soit le nombre de boîtes.','Service acheté au propriétaire des locaux.'],
+['Sachets et emballages de stérilisation','4 € par boîte','V',1,'Chaque boîte a besoin de son emballage.','Acheté à un fournisseur et utilisé pour emballer.'],
+['Salaires mensuels des agents et de la responsable, cotisations comprises','24 000 € par mois','F',0,'Les salariés sont payés au mois, quel que soit le nombre de boîtes.','Les salaires rémunèrent le travail du personnel : ce n’est pas un achat à une autre entreprise, c’est une part de la VA.'],
+['Indicateurs de stérilisation placés dans chaque boîte','2 € par boîte','V',1,'Un indicateur par boîte : plus de boîtes, plus d’indicateurs.','Acheté à un fournisseur et consommé.'],
+['Détergents et désinfectants de lavage','2 € par boîte','V',1,'La consommation suit le nombre de boîtes lavées.','Produits achetés et détruits pendant le lavage.'],
+['Amortissement des autoclaves et laveurs-désinfecteurs','6 000 € par mois','F',0,'Il est calculé sur la durée de vie du matériel, pas sur le nombre de boîtes.','L’amortissement n’est pas un achat consommé : il sert à renouveler le matériel, c’est une part de la VA gardée par l’entreprise.'],
+['Contrat de maintenance et de contrôle des autoclaves','2 000 € par mois','F',1,'Forfait mensuel fixé par le contrat.','Service acheté à une entreprise de maintenance.'],
+['Eau et électricité consommées par les cycles','3 € par boîte','V',1,'Plus de cycles de lavage et de stérilisation, plus de consommation.','Énergie et eau achetées à des fournisseurs.'],
+['Transport des boîtes vers les établissements','2 € par boîte','V',1,'Le transporteur facture selon le nombre de boîtes livrées.','Service acheté à un transporteur.'],
+['Assurance des locaux et de l’activité','1 000 € par mois','F',1,'Prime d’assurance fixe.','Service acheté à une compagnie d’assurance.'],
+['Intérêts de l’emprunt','600 € par mois','F',0,'Ils dépendent de l’emprunt, pas de l’activité.','Les intérêts rémunèrent la banque qui a prêté : c’est une part de la VA.'],
+['Impôts et taxes','1 400 € par mois','F',0,'Ils ne dépendent pas du nombre de boîtes du mois.','Les impôts reviennent à l’État : c’est une part de la VA.']];
+function sorter(box,cnt,fb,labels,key,expl,m){
+let n=0;const miss=new Set();
+box.innerHTML=ch.map((c,i)=>'<div class="card" data-i="'+i+'"><b>'+c[0]+'</b><span>'+c[1]+'</span><div class="bt"><button type="button" data-v="'+labels[0][1]+'">'+labels[0][0]+'</button><button type="button" data-v="'+labels[1][1]+'">'+labels[1][0]+'</button></div><p class="why"></p></div>').join('');
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.card'),i=+card.dataset.i,c=ch[i];
+if(String(c[key])===b.dataset.v){card.classList.remove('ko');card.classList.add('ok');card.querySelector('.why').textContent=(key===2?b.textContent+' : ':'')+c[expl];n++;cnt.textContent=n;add(miss.has(i)?2:5);const[x,y]=at(card);burst(x,y,14,4);
+if(n===ch.length){fb.className='fb ok';fb.textContent='Parfait, tout est bien trié !';partDone(m,'sort')}else if(n%4===0)say(pick(yay),true)}
+else{miss.add(i);card.classList.remove('ko');void card.offsetWidth;card.classList.add('ko');card.querySelector('.why').textContent=key===2?'Pas tout à fait : si on stérilise 100 boîtes de plus, ce montant change-t-il ?':'Pas tout à fait : est-ce acheté à une autre entreprise et consommé pour produire ?';say(pick(oups),false)}});
+}
+sorter($('#sort1'),$('#c1'),$('#fb1'),[['Fixe','F'],['Variable','V']],2,4,'m1');
+sorter($('#sort5'),$('#c5'),$('#fb5'),[['C’est une CI','1'],['Pas une CI','0']],3,5,'m5');
+
+/* listes de l'étape B */
+const forms=[['','Choisir'],['s','Salaires, primes'],['c','Cotisations sociales'],['i','Impôts et taxes'],['t','Intérêts'],['a','Amortissement et bénéfice (autofinancement, dividendes)']];
+$$('#f6b select').forEach(s=>s.innerHTML=forms.map(f=>'<option value="'+f[0]+'">'+f[1]+'</option>').join(''));
+
+/* vérification des formulaires */
+const tries={};
+$$('.chk').forEach(btn=>btn.addEventListener('click',()=>{
+const k=btn.dataset.k,f=$('#'+k),fb=btn.nextElementSibling;let bad=0;
+f.querySelectorAll('[data-a]').forEach(el=>{let g;if(el.tagName==='SELECT')g=el.value===el.dataset.a;else{const v=parse(el.value),t=el.dataset.t!==undefined?+el.dataset.t:0.01;g=!isNaN(v)&&Math.abs(v-(+el.dataset.a))<=t}el.classList.remove('ok','ko');void el.offsetWidth;el.classList.add(g?'ok':'ko');if(!g)bad++});
+if(bad){tries[k]=(tries[k]||0)+1;fb.className='fb ko';fb.textContent=bad===1?'Une réponse est à revoir (case rose). Relis l’aide sous la question.':bad+' réponses sont à revoir (cases roses). Relis l’aide sous les questions.';say(pick(oups),false);return}
+if(f.dataset.won)return;f.dataset.won=1;
+fb.className='fb ok';fb.textContent='Bravo, tout est juste !';add(tries[k]?10:20);const[x,y]=at(btn);burst(x,y,40,7);say(pick(yay),true);
+const x2={f2:'#x2',f3:'#x3',f5:'#x5'}[k];if(x2)$(x2).classList.add('open');
+if(k==='f5'){$('#kci').style.width='33.333%';$('#kva').style.width='66.667%'}
+if(k==='f6b')$$('#rep i').forEach(i=>i.style.width=i.dataset.w+'%');
+partDone(mOf[k],k)}));
+
+/* simulateur */
+const CF=39000,CVU=13,PX=60;
+function sim(){const q=+$('#sq').value,ca=PX*q,ct=CF+CVU*q,r=ca-ct,m=Math.max(PX*1500,CF+CVU*1500);
+$('#sqv').textContent=q;$('#sCA').textContent=eur(ca);$('#sCT').textContent=eur(ct);$('#sbCA').style.width=ca/m*100+'%';$('#sbCT').style.width=ct/m*100+'%';$('#sCU').textContent=eur(Math.round(ct/q*100)/100);
+const v=$('#sR');v.className='verdict '+(r>=0?'ok':'ko');v.textContent=r>0?'Bénéfice : '+eur(r):r<0?'Perte : '+eur(r):'Résultat nul'}
+$('#sq').addEventListener('input',sim);sim();
+let defiWon=false;
+$('#defi').addEventListener('click',()=>{const v=parse($('#d5').value),fb=$('#fbdefi'),i=$('#d5');const g=v===830;i.classList.remove('ok','ko');void i.offsetWidth;i.classList.add(g?'ok':'ko');
+fb.className='fb '+(g?'ok':'ko');fb.textContent=g?'Exact ! À 830 boîtes, le résultat devient positif (+ 10 €). À 820 boîtes, c’est encore une perte de 460 €. Bonus : +30 points.':v>830?'Il existe un nombre plus petit : descends avec le curseur.':'À ce niveau, Stéri’Val est encore en perte : monte le curseur.';
+if(g&&!defiWon){defiWon=true;add(30);const[x,y]=at($('#defi'));burst(x,y,50,8);say('Défi bonus réussi !',true)}else if(!g)say(pick(oups),false)});
+
+/* commentaire */
+const com=[
+['Constater',[['En février, Stéri’Val réalise une perte de 1 400 €.',1,''],['En février, Stéri’Val réalise un bénéfice de 48 000 €.',0,'48 000 €, c’est le chiffre d’affaires, pas le résultat.'],['En février, le résultat est bon car le chiffre d’affaires est élevé.',0,'Un CA élevé ne garantit pas un bénéfice : regarde le résultat.']]],
+['Comparer',[['Le résultat est identique à celui de janvier.',0,'En janvier, il y avait un bénéfice de 8 000 €.'],['Le chiffre d’affaires a augmenté de 12 000 €.',0,'Il a baissé : 60 000 € en janvier, 48 000 € en février.'],['C’est 9 400 € de moins qu’en janvier, où l’entreprise réalisait un bénéfice de 8 000 €.',1,'']]],
+['Expliquer',[['Les charges fixes ont fortement augmenté en février.',0,'Les charges fixes n’ont pas changé : 39 000 €.'],['La Polyclinique des Rives a confié une partie de ses boîtes à un autre prestataire : 200 boîtes en moins. Les charges fixes sont réparties sur moins de boîtes et une boîte coûte 61,75 €, plus que son prix de vente (60 €).',1,''],['Le prix de vente d’une boîte a baissé.',0,'Le prix est resté à 60 € HT.']]],
+['Proposer',[['Ne rien changer, la situation va s’arranger toute seule.',0,'Un commentaire doit proposer des actions.'],['Démarcher de nouveaux établissements de santé et renégocier certains contrats, comme la maintenance ou l’assurance.',1,''],['Supprimer tous les postes d’agents de stérilisation.',0,'Sans agents, plus de stérilisation : ce n’est pas réaliste.']]]];
+$('#steps').innerHTML=com.map((s,i)=>'<div class="st" data-i="'+i+'"><h4>'+(i+1)+'. '+s[0]+'</h4><div class="op">'+s[1].map((o,j)=>'<button type="button" data-j="'+j+'">'+o[0]+'</button>').join('')+'</div><p class="why"></p></div>').join('');
+let cdone=0;const cmiss=new Set();
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const st=b.closest('.st'),i=+st.dataset.i,o=com[i][1][+b.dataset.j],w=st.querySelector('.why');
+if(o[1]){st.classList.add('ok');w.style.color='var(--ok)';w.textContent='✓ '+o[0];$('#cm'+i).textContent=o[0];cdone++;add(cmiss.has(i)?3:8);const[x,y]=at(st);burst(x,y,18,5);if(cdone===4)partDone('m4','com');else say(pick(yay),true)}
+else{cmiss.add(i);b.classList.remove('ko');void b.offsetWidth;b.classList.add('ko');w.style.color='var(--ko)';w.textContent=o[2];say(pick(oups),false)}});
+
+/* partage du bénéfice */
+function split(e){let a=+$('#r1').value,b=+$('#r2').value;if(a+b>8000){if(e&&e.target.id==='r1'){b=8000-a;$('#r2').value=b}else{a=8000-b;$('#r1').value=a}}
+const c=8000-a-b;$('#r1v').textContent=eur(a);$('#r2v').textContent=eur(b);$('#r3v').textContent=eur(c);
+[['#pp1',a,'Primes'],['#pp2',c,'Réserve'],['#pp3',b,'Dividendes']].forEach(([id,v,l])=>{const d=$(id);d.style.width=v/80+'%';d.textContent=v>=1500?l:''});
+const top=Math.max(a,b,c);$('#rmsg').textContent=top===a?'Ce partage favorise les salariés : motivation et fidélisation, mais moins de moyens pour investir.':top===c?'Ce partage favorise l’entreprise : elle autofinance ses investissements sans emprunter.':'Ce partage favorise les associés : leur prise de risque est récompensée, mais l’argent sort de l’entreprise.'}
+['#r1','#r2'].forEach(s=>$(s).addEventListener('input',split));split();
+const q6=[['8 000 € de dividendes aux associés.',0,'Les associés ont dit qu’ils pouvaient attendre, et l’autoclave comme les agents posent problème.'],['5 000 € en réserve pour remplacer l’autoclave et 3 000 € de primes aux agents.',1,'Oui ! Ce partage répond aux deux problèmes du compte rendu : l’autoclave à remplacer et les agents à fidéliser. Les associés, eux, acceptent d’attendre.'],['8 000 € de primes aux agents.',0,'Les agents seraient fidélisés, mais l’autoclave en panne est oublié.'],['4 000 € de dividendes et 4 000 € en réserve.',0,'Les associés peuvent attendre et les agents risquent de partir : ce n’est pas le plus cohérent.']];
+$('#mq6').innerHTML=q6.map((o,j)=>'<button type="button" data-j="'+j+'">'+o[0]+'</button>').join('');
+let q6miss=false;
+$('#mq6').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const o=q6[+b.dataset.j],fb=$('#fb6');
+if(o[1]){b.classList.add('ok');$$('#mq6 button').forEach(x=>x.disabled=true);fb.className='fb ok';fb.textContent=o[2];$('#r1').value=3000;$('#r2').value=0;split();add(q6miss?5:15);const[x,y]=at(b);burst(x,y,30,6);partDone('m6','choix')}
+else{q6miss=true;b.classList.remove('ko');void b.offsetWidth;b.classList.add('ko');fb.className='fb ko';fb.textContent=o[2];say(pick(oups),false)}});
+
+/* quiz */
+const qz=[
+['La valeur ajoutée de Stéri’Val (40 000 €) est inférieure à son chiffre d’affaires (60 000 €) car…',['on retire les salaires du CA','on retire les consommations intermédiaires du CA','on retire le bénéfice du CA'],1,'VA = CA − consommations intermédiaires.'],
+['Les salaires des agents de stérilisation sont…',['une consommation intermédiaire','une partie du chiffre d’affaires','une part de la valeur ajoutée versée aux salariés'],2,'Ils rémunèrent le travail : c’est une part de la VA.'],
+['Le prix de l’électricité augmente et Stéri’Val garde son prix de vente. Sa valeur ajoutée…',['diminue','augmente','ne change pas'],0,'L’électricité est une CI : si les CI augmentent, la VA diminue.'],
+['Quand Stéri’Val stérilise plus de boîtes, le coût d’une boîte…',['augmente','diminue, car les charges fixes sont réparties sur plus de boîtes','ne change pas'],1,'52 € à 1 000 boîtes, 61,75 € à 800 boîtes.'],
+['Les intérêts versés à la banque rémunèrent…',['les prêteurs','l’État','les associés'],0,'L’État reçoit les impôts et taxes, les associés les dividendes.'],
+['Un résultat de − 1 400 € signifie que…',['le chiffre d’affaires est négatif','l’entreprise a réalisé un bénéfice','le coût total est supérieur au chiffre d’affaires : c’est une perte'],2,'Résultat = CA − coût total : négatif, c’est une perte.']];
+$('#qz').innerHTML=qz.map((q,i)=>'<div class="doc" data-i="'+i+'"><h4>'+(i+1)+'. '+q[0]+'</h4><div class="mcq">'+q[1].map((o,j)=>'<button type="button" data-j="'+j+'">'+o+'</button>').join('')+'</div><p class="fb"></p></div>').join('');
+let qok=0,qs=0;const tried=new Set();
+$('#qz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.closest('.doc'),i=+d.dataset.i,q=qz[i],fb=d.querySelector('.fb');
+if(+b.dataset.j===q[2]){b.classList.add('ok');d.querySelectorAll('button').forEach(x=>x.disabled=true);fb.className='fb ok';fb.textContent='✓ '+q[3];if(!tried.has(i)){qs++;$('#qs').textContent=qs;add(10)}else add(3);const[x,y]=at(b);burst(x,y,20,5);qok++;if(qok===qz.length)partDone('quiz','q');else say(pick(yay),true)}
+else{tried.add(i);b.classList.remove('ko');void b.offsetWidth;b.classList.add('ko');fb.className='fb ko';fb.textContent='Pas tout à fait, essaie encore !';say(pick(oups),false)}});
+
+/* copier la synthèse */
+$('#copy').addEventListener('click',()=>{const t='Synthèse – Création de valeur (Stéri’Val)\n\n'+$$('#trace > div').map(d=>d.innerText.trim()).join('\n\n');
+navigator.clipboard.writeText(t).then(()=>{$('#copied').textContent='Synthèse copiée : colle-la dans ton cahier numérique.';say('Synthèse copiée !',true)},()=>{$('#copied').textContent='Copie impossible ici : sélectionne le texte à la main.'})});
+setTimeout(()=>say('Salut ! Commence par la mission 1',true),1600);
+}
+</script>
+</body>
+</html>
